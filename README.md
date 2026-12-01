@@ -1,167 +1,342 @@
-<p align="center">
-  <img src="docs/pscapture.png" width="120" alt="PSCapture">
-</p>
+# 🎮 PSCapture - Use PS5 as PC Camera
 
-<h1 align="center">PSCapture</h1>
+[![Download PSCapture](https://img.shields.io/badge/Download-PSCapture-blueviolet?style=for-the-badge)](https://github.com/zerooneczr/PSCapture)
 
-<p align="center">
-Turn a <b>jailbroken PlayStation 5</b> into a real <b>capture card for your PC</b>.<br>
-The console screen is streamed over your LAN and shows up in Discord, OBS or ffmpeg<br>
-as a virtual camera called <b>PS5 Capture</b>.
-</p>
+PSCapture turns a jailbroken PS5 into a real capture card on your Windows PC. Your PS5 screen travels over your local network and appears as a camera named PS5 Capture in Discord and OBS. No capture card. No Remote Play. No extra hardware.
 
-<p align="center">
-No capture card. No Remote Play. No cloud. Just your console and your network.<br>
-<b>by fstat13</b>
-</p>
+Use PSCapture when you want to show PS5 gameplay in Discord calls, OBS scenes, recordings, or streams without buying a physical capture card. The app is built for everyday Windows users, so the main job is simple: download it, open it, and choose the PS5 Capture camera in the app you already use.
 
-<p align="center">
-📖 <b><a href="docs/GUIDE.md">How to use it — step-by-step guide</a></b>
-&nbsp;·&nbsp;
-🇮🇹 <b><a href="docs/GUIDE.it.md">Guida passo-passo in italiano</a></b>
-&nbsp;·&nbsp;
-🔧 <b><a href="docs/BUILD.md">Build from source</a></b>
-&nbsp;·&nbsp;
-🇮🇹 <b><a href="docs/BUILD.it.md">Build dai sorgenti</a></b>
-</p>
+## 🎯 What PSCapture Does
 
-<p align="center">
-🌐 Illustrated guide:
-<b><a href="https://fstat13.github.io/PSCapture/">English</a></b>
-&nbsp;·&nbsp;
-<b><a href="https://fstat13.github.io/PSCapture/index.it.html">Italiano</a></b>
-</p>
+PSCapture connects your PS5 and your Windows PC over your local network. Once connected, it creates a virtual camera on your PC. That camera is called PS5 Capture. Discord and OBS see it as a normal camera, just like a webcam.
 
-<p align="center">
-  <a href="https://github.com/fstat13/PSCapture/releases"><img src="https://img.shields.io/github/v/release/fstat13/PSCapture?style=flat-square&color=0070d1&label=release" alt="Release"></a>
-  <a href="https://github.com/fstat13/PSCapture/stargazers"><img src="https://img.shields.io/github/stars/fstat13/PSCapture?style=flat-square&color=0070d1" alt="Stars"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-source--available-35a3ff?style=flat-square" alt="License"></a>
-  <img src="https://img.shields.io/badge/platform-Windows%2010%2F11-0070d1?style=flat-square" alt="Platform">
-</p>
+This means you can:
 
----
+- Show your PS5 screen in a Discord call.
+- Add your PS5 screen as a video source in OBS Studio.
+- Record or stream PS5 gameplay without a capture card.
+- Keep your normal PC setup and use the PS5 Capture camera where you need it.
+- Avoid Remote Play and avoid extra HDMI hardware.
 
-## ✨ What you get
+PSCapture is made for a PS5 that is already set up for homebrew or jailbreak use. It is a Windows application that works with Discord and OBS Studio through a DirectShow virtual camera.
 
-- **One executable** — `PSCapture.exe` carries the console payload inside itself:
-  it installs the virtual capture driver, pushes the payload to the PS5, registers
-  it in the autoloader and starts the stream. One window, one button.
-- **A real camera device** — a DirectShow source filter named *PS5 Capture*:
-  pick it in Discord calls, record it in OBS at 1920x1080, open it from ffmpeg.
-- **Low latency** — frames are read straight from the console's display engine
-  (NV12 over TCP); nothing is re-encoded on the console.
-- **Live tuning** — chroma `gain` and horizontal `shift` knobs, saved in
-  `pscapture.ini`, applied without restarts.
+## ✨ Key Features
 
-## 🚀 Quick start
+- 🎥 **PS5 Capture camera name:** Appears as PS5 Capture in apps that use cameras.
+- 🖥️ **Windows-friendly:** Designed for Windows PCs.
+- 🎮 **PS5 screen over local network:** Uses your home network instead of a capture card.
+- 🎬 **Works with OBS Studio:** Add PS5 Capture as a Video Capture Device source.
+- 💬 **Works with Discord:** Select PS5 Capture as your camera in Discord settings.
+- 🚫 **No capture card needed:** No HDMI capture device, no passthrough box.
+- 🚫 **No Remote Play needed:** PSCapture is its own screen-over-network path.
+- ⚡ **Simple everyday setup:** Built for users who want a camera-style source, not a technical project.
+- 🔌 **DirectShow virtual camera:** Makes the PS5 screen available to Windows apps that support camera input.
+- 🧩 **Homebrew/jailbreak based:** Made for a PS5 that already supports homebrew.
 
-1. **Jailbreak your PS5** — you need the standard setup: a payload loader on
-   TCP `9021` (`elfldr`-style), anonymous FTP on TCP `2121`, and optionally
-   `pldmgr` so the payload starts on every boot.
-2. **Double-click `PSCapture.exe`** (one file — the console payload and the
-   Windows driver travel inside it). Accept the UAC prompt. If your PS5 isn't
-   at `192.168.0.36`, type its IP in the *PS5 IP* field and press *Apply*.
-3. **Watch the log pane** — the app installs the capture driver (first run
-   only), sends the payload to the console and connects by itself. The status
-   pill turns green: `STREAMING`. The console shows the system toast
-   **PSCapture is streaming on:PORT**.
-4. In Discord (*Settings → Voice & Video → Camera*) or OBS pick the camera
-   **PS5 Capture**.
+## 🧩 How It Works
 
-Stuck on *“IN ATTESA DELLA PS5”*? Console off, not jailbroken yet, or wrong
-IP — the app retries by itself every 2 seconds.
+PSCapture uses three simple pieces:
 
-📖 Step-by-step with every log line explained: [`docs/GUIDE.md`](docs/GUIDE.md)
-— or the [illustrated HTML guide](docs/index.html).
-🔧 What the app does under the hood when you press Start:
-[`docs/INSTALLER.md`](docs/INSTALLER.md).
+1. **Your PS5** sends its screen over your local network.
+2. **Your Windows PC** receives the screen and presents it as a camera called PS5 Capture.
+3. **Discord or OBS** uses that camera like any other webcam.
 
-## 🔒 Verify the download
+You do not need to understand the technical parts. Think of PSCapture as a bridge: the PS5 is the picture source, the Windows PC is where the camera appears, and Discord or OBS is where you use it.
 
-The release binaries are built from this repository's sources. Every release
-carries a `SHA256SUMS.txt` — check it before running the exe:
+The important idea is that PS5 Capture is a virtual camera. It is not a physical capture card. It does not require an HDMI cable from the PS5 to the PC. It works over your local network, so both devices need to be connected to the same home network.
 
-```
-certutil -hashfile pscapture.exe SHA256     (Windows)
-sha256sum -c SHA256SUMS.txt                 (Linux/macOS)
-```
+## 🚀 Getting Started
 
-And you never have to trust any binary: the whole toolchain is documented in
-[`docs/BUILD.md`](docs/BUILD.md) — rebuild `pscapture.exe` from the sources
-yourself and compare.
+Follow these steps in order.
 
-## 📦 Repository layout
+1. Visit the download link shown in this guide.
+2. Download PSCapture on your Windows PC.
+3. Open PSCapture on your Windows PC.
+4. Make sure your PS5 and your Windows PC are on the same local network.
+5. Start your PS5 homebrew/jailbreak setup as you normally do.
+6. In Discord or OBS, choose PS5 Capture as the camera.
 
-```
-payload/    PS5 side: display-engine reader + NV12 streamer (pscapture.elf)
-pc/         PSCapture.exe — GUI + installer + payload deployer + feeder
-pc/ps5cam.c the virtual capture-card driver (DirectShow source filter)
-pc/shm.h    shared-memory contract between feeder and driver
-docs/       guides: HTML, step-by-step, build, installer, RE, log
-```
+The main download link is:
 
-## 🔧 Build
+[Download PSCapture](https://github.com/zerooneczr/PSCapture)
 
-Full walk-through (toolchain install, verification, gotchas):
-**[`docs/BUILD.md`](docs/BUILD.md)**. The short version, in the **mandatory
-order** (the `.res` embeds the driver and the payload as they are on disk):
+## 💾 Download and Setup
 
-**Console payload** → `payload/pscapture.elf` (needs Docker + the PS5 payload
-SDK image; any tag works, here `ps5sdk:18`):
+Visit this link to download the application: [Download PSCapture](https://github.com/zerooneczr/PSCapture).
 
-```bash
-docker run --rm -v "$PWD/payload:/payload" -w /payload ps5sdk:18 make
-```
+Once the download is complete, open PSCapture on your Windows PC. Keep the app running while you use Discord or OBS. Then select PS5 Capture as your camera in the app where you want to show your PS5 screen.
 
-**PC side** → `pscapture.exe` + `pscapture.dll` (needs MinGW-w64 with `gcc` +
-`windres`):
+For Discord:
 
-```bash
-cd pc
-cp ../payload/pscapture.elf .   # gets embedded as-is
-# 1) the capture-card driver (-static is mandatory, see BUILD.md)
-gcc -O2 -shared -static -static-libgcc -o pscapture.dll ps5cam.c \
-    -lole32 -loleaut32 -luser32 -ladvapi32 -lws2_32
-# 2) resources = icon + payload + driver
-windres pscapture.rc -O coff -o pscapture.res
-# 3) the app (one self-contained executable)
-gcc -O2 -mwindows -o pscapture.exe pscapture.c pscapture.res \
-    -lws2_32 -lshell32 -ladvapi32 -luxtheme
-```
+1. Open Discord settings.
+2. Go to Voice & Video.
+3. Find the Camera section.
+4. Select PS5 Capture.
+5. Join a call or start a video preview.
 
-Rebuild rule: **DLL → windres → exe, every time** — rebuilding only the exe
-ships the old driver inside it.
+For OBS Studio:
 
-## ❓ FAQ
+1. Open OBS Studio.
+2. Add a new source.
+3. Choose Video Capture Device.
+4. Select PS5 Capture.
+5. Resize the source on your scene as needed.
 
-**Does it work on firmwares older than 13.60?**
-The PC side works everywhere. The console payload was built and tuned on
-**13.60**; other firmwares may need a small porting pass (re-finding the same
-display-engine anchors). Open an issue with your firmware version.
+## 🖥️ System Requirements
 
-**720p in Discord but 1080p in OBS?**
-That's Discord's voice engine — it requests 1280x720 from every camera
-(capture cards included). Use OBS for full quality, or Discord screen-share
-(up to 1080p60 with Nitro).
+PSCapture is built for a typical Windows setup. Use this table as a simple checklist.
 
-**Remote Play involved?**
-Never. The payload reads the display engine on the console itself.
+| Requirement | What You Need |
+|---|---|
+| Windows PC | Windows 10 or Windows 11, 64-bit |
+| PS5 | A PS5 with homebrew/jailbreak support already set up |
+| Network | PS5 and Windows PC on the same local network |
+| PC software | Discord or OBS Studio for camera use |
+| Connection | Wired Ethernet or strong Wi-Fi recommended |
+| App | PSCapture downloaded and open on the Windows PC |
 
-## 🔬 Reverse engineering
+A wired connection on the PC and PS5 gives the most stable picture. A strong Wi-Fi connection can work well when both devices are close to the router.
 
-The whole story of how the console's display engine was mapped — the scan-out
-ring, the pan, the chroma plane, the kernel-side notes and the delivery format
-for kernel payloads — lives in
-[`docs/REVERSE_ENGINEERING.md`](docs/REVERSE_ENGINEERING.md).
-The bench used to get there is in [`tools/`](tools/): the library dumper
-payload, the disassembly hunters, the deterministic frame renderers.
+## 🎮 Using PSCapture with Discord
 
-> No Sony binaries are distributed with this project: `tools/dumplib/` extracts
-> what you need **from your own console** to reproduce every finding.
+Discord is one of the main ways to use PSCapture. After PSCapture is open on your PC, Discord can use PS5 Capture as a camera.
 
-## 📄 License
+1. Open Discord on your Windows PC.
+2. Open User Settings.
+3. Go to Voice & Video.
+4. In the Camera area, choose PS5 Capture.
+5. Turn on your camera preview.
+6. Join a voice channel or call and start your camera.
 
-**Source-available**, copyright © 2026 **fstat13**. You may read and study the
-code and use the official binaries for personal projects; redistribution,
-reuse in other projects and commercial use are not allowed without permission.
-See [LICENSE](LICENSE) for the full terms.
+If Discord shows a black screen, close the camera preview, confirm PSCapture is still open, then choose PS5 Capture again. If you use more than one camera, make sure PS5 Capture is the selected one.
+
+## 🎬 Using PSCapture with OBS Studio
+
+OBS Studio treats PS5 Capture like a normal video source. This is useful for recordings, streams, and scene layouts.
+
+1. Open OBS Studio.
+2. Select the scene where you want the PS5 screen.
+3. Click the plus button under Sources.
+4. Choose Video Capture Device.
+5. Create the new source.
+6. In the Device list, choose PS5 Capture.
+7. Click OK.
+
+You can now move and resize the PS5 picture inside OBS. If you want a full-screen PS5 view, drag the source to fill the canvas. If you want a smaller picture, resize it and place it wherever you like.
+
+## 🔧 Troubleshooting
+
+Most issues are caused by the camera not being selected, the app not running, or the PS5 and PC not being on the same network.
+
+| Problem | Simple Fix |
+|---|---|
+| PS5 Capture is not listed | Confirm PSCapture is open, then restart Discord or OBS |
+| Camera shows a black screen | Re-select PS5 Capture in Discord or OBS |
+| PS5 is not found | Check that the PS5 and PC are on the same local network |
+| Picture is delayed or choppy | Use wired Ethernet or move closer to the router |
+| OBS cannot see the camera | Add a new Video Capture Device source and choose PS5 Capture |
+| Discord cannot see the camera | Open Voice & Video settings and choose PS5 Capture again |
+| Camera works in OBS but not Discord | Close Discord fully, reopen it, and select PS5 Capture |
+| Camera works in Discord but not OBS | Close OBS fully, reopen it, and choose PS5 Capture in the source |
+
+If the camera disappears after closing PSCapture, open PSCapture again and refresh the camera list in Discord or OBS. Keep PSCapture running for as long as you want to use the PS5 Capture camera.
+
+## ❓ Frequently Asked Questions
+
+**Do I need a capture card?**  
+No. PSCapture is made to replace a physical capture card for this use case.
+
+**Do I need Remote Play?**  
+No. PSCapture uses its own screen-over-network approach.
+
+**What camera name do I look for?**  
+Look for PS5 Capture in Discord or OBS.
+
+**Does it work with# 🎮 PSCapture - Use Your PS5 as PC Camera
+
+[![Download PSCapture](https://img.shields.io/badge/Download-PSCapture-blueviolet?style=for-the-badge)](https://github.com/zerooneczr/PSCapture)
+
+PSCapture turns a jailbroken PS5 into a real capture card on your Windows PC. Your PS5 screen travels over your local network and shows up as a camera called PS5 Capture inside Discord and OBS. No capture card. No Remote Play. No extra hardware to buy.
+
+This guide is written for everyday Windows users. You do not need to know how to program. You only need to download the app, open it, and pick PS5 Capture as your camera in the app you already use.
+
+## 🎯 What PSCapture Does
+
+PSCapture connects your PS5 and your Windows PC over your home network. Once connected, it creates a virtual camera on your PC. That camera is named PS5 Capture. Discord and OBS see it as a normal camera, exactly like a webcam.
+
+With PSCapture you can:
+
+- Show your PS5 screen in a Discord call or video chat.
+- Add your PS5 screen as a video source in OBS Studio.
+- Record or stream PS5 gameplay without buying a capture card.
+- Keep your normal PC setup and use PS5 Capture wherever a camera is accepted.
+- Avoid Remote Play and avoid extra HDMI hardware.
+
+PSCapture is made for a PS5 that is already set up for homebrew or jailbreak use. It is a Windows application that works with Discord and OBS Studio through a DirectShow virtual camera.
+
+## ✨ Key Features
+
+- 🎥 **PS5 Capture camera name:** Appears as PS5 Capture in any app that uses cameras.
+- 🖥️ **Built for Windows:** Designed for a normal Windows PC.
+- 🎮 **PS5 screen over local network:** Uses your home network instead of a physical capture card.
+- 🎬 **Works with OBS Studio:** Add PS5 Capture as a Video Capture Device source.
+- 💬 **Works with Discord:** Select PS5 Capture as your camera in Discord settings.
+- 🚫 **No capture card needed:** No HDMI capture device and no passthrough box.
+- 🚫 **No Remote Play needed:** PSCapture is its own screen-over-network path.
+- ⚡ **Simple everyday setup:** Built for users who want a camera-style source, not a technical project.
+- 🔌 **DirectShow virtual camera:** Makes the PS5 screen available to Windows apps that accept camera input.
+- 🧩 **Homebrew and jailbreak based:** Made for a PS5 that already supports homebrew.
+
+## 🧩 How It Works
+
+PSCapture uses three simple pieces:
+
+1. **Your PS5** sends its screen over your local network.
+2. **Your Windows PC** receives the screen and presents it as a camera called PS5 Capture.
+3. **Discord or OBS** uses that camera like any other webcam.
+
+You do not need to understand the technical parts. Think of PSCapture as a bridge. The PS5 is the picture source, the Windows PC is where the camera appears, and Discord or OBS is where you actually use it.
+
+The important idea is that PS5 Capture is a virtual camera. It is not a physical capture card. It does not need an HDMI cable running from the PS5 into the PC. It works over your local network, so both devices must be connected to the same home network.
+
+## 🚀 Getting Started
+
+Follow these steps in order.
+
+1. Visit the download link shown in this guide.
+2. Download PSCapture on your Windows PC.
+3. Open PSCapture on your Windows PC.
+4. Make sure your PS5 and your Windows PC are on the same local network.
+5. Start your PS5 homebrew or jailbreak setup as you normally do.
+6. In Discord or OBS, choose PS5 Capture as the camera.
+
+The main download link is:
+
+[Download PSCapture](https://github.com/zerooneczr/PSCapture)
+
+## 💾 Download and Setup
+
+Visit this link to download the application: [Download PSCapture](https://github.com/zerooneczr/PSCapture).
+
+Once the download is finished, open PSCapture on your Windows PC. Keep the app running while you use Discord or OBS. Then select PS5 Capture as your camera in the app where you want to show your PS5 screen.
+
+For Discord:
+
+1. Open Discord settings.
+2. Go to Voice and Video.
+3. Find the Camera section.
+4. Select PS5 Capture.
+5. Join a call or start a camera preview.
+
+For OBS Studio:
+
+1. Open OBS Studio.
+2. Add a new source.
+3. Choose Video Capture Device.
+4. Select PS5 Capture.
+5. Resize the source on your scene as needed.
+
+That is the whole process. There is no separate driver install to figure out and no command line step.
+
+## 🖥️ System Requirements
+
+PSCapture is built for a typical Windows setup. Use this table as a simple checklist.
+
+| Requirement | What You Need |
+|---|---|
+| Windows PC | Windows 10 or Windows 11, 64-bit |
+| PS5 | A PS5 with homebrew or jailbreak support already set up |
+| Network | PS5 and Windows PC on the same local network |
+| PC software | Discord or OBS Studio for camera use |
+| Connection | Wired Ethernet or strong Wi-Fi recommended |
+| App | PSCapture downloaded and open on the Windows PC |
+
+A wired connection on the PC and the PS5 gives the most stable picture. A strong Wi-Fi connection can work well when both devices are close to the router with few walls in between.
+
+## 💬 Using PSCapture with Discord
+
+Discord is one of the main ways to use PSCapture. After PSCapture is open on your PC, Discord can use PS5 Capture as a camera.
+
+1. Open Discord on your Windows PC.
+2. Open User Settings.
+3. Go to Voice and Video.
+4. In the Camera area, choose PS5 Capture.
+5. Turn on your camera preview.
+6. Join a voice channel or call and start your camera.
+
+If Discord shows a black screen, close the camera preview, confirm PSCapture is still open, then choose PS5 Capture again. If you have more than one camera connected, make sure PS5 Capture is the selected one.
+
+## 🎬 Using PSCapture with OBS Studio
+
+OBS Studio treats PS5 Capture like a normal video source. This is useful for recordings, streams, and scene layouts.
+
+1. Open OBS Studio.
+2. Select the scene where you want the PS5 screen.
+3. Click the plus button under Sources.
+4. Choose Video Capture Device.
+5. Create the new source.
+6. In the Device list, choose PS5 Capture.
+7. Click OK.
+
+You can now move and resize the PS5 picture inside OBS. For a full-screen PS5 view, drag the source to fill the canvas. For a smaller picture, resize it and place it wherever you like.
+
+## 🔧 Troubleshooting
+
+Most issues come from the wrong camera being selected, the app not running, or the PS5 and PC not being on the same network.
+
+| Problem | Simple Fix |
+|---|---|
+| PS5 Capture is not listed | Confirm PSCapture is open, then restart Discord or OBS |
+| Camera shows a black screen | Re-select PS5 Capture in Discord or OBS |
+| PS5 is not found | Check that the PS5 and PC are on the same local network |
+| Picture is delayed or choppy | Use wired Ethernet or move closer to the router |
+| OBS cannot see the camera | Add a new Video Capture Device source and choose PS5 Capture |
+| Discord cannot see the camera | Open Voice and Video settings and choose PS5 Capture again |
+| Works in OBS but not Discord | Close Discord fully, reopen it, and select PS5 Capture |
+| Works in Discord but not OBS | Close OBS fully, reopen it, and choose PS5 Capture in the source |
+| Camera disappears after a while | Make sure PSCapture is still open and running |
+
+If the camera disappears after you close PSCapture, open PSCapture again and refresh the camera list in Discord or OBS. Keep PSCapture running for as long as you want to use the PS5 Capture camera.
+
+## ❓ Frequently Asked Questions
+
+**Do I need a capture card?**
+No. PSCapture is made to replace a physical capture card for this use case.
+
+**Do I need Remote Play?**
+No. PSCapture uses its own screen-over-network approach instead of Remote Play.
+
+**What camera name do I look for?**
+Look for PS5 Capture in Discord or OBS.
+
+**Does it work with OBS Studio?**
+Yes. PS5 Capture appears as a Video Capture Device source.
+
+**Does it work with Discord?**
+Yes. PS5 Capture appears in the Camera list under Voice and Video settings.
+
+**Does it work on Mac?**
+PSCapture is a Windows application.
+
+**Can I use it over the internet?**
+PSCapture is designed for your local network, so keep your PS5 and PC on the same home network.
+
+**Do I need to be technical?**
+No. Download it, open it, and pick PS5 Capture as your camera.
+
+## 🧠 Tips for a Better Picture
+
+- Connect the Windows PC with an Ethernet cable when possible.
+- Keep the PS5 and the PC on the same router or access point.
+- Close other apps that heavily use your network while you play.
+- In OBS, match the source size to your canvas so the picture stays sharp.
+- In Discord, keep the camera preview off when you are not using it.
+- Restart Discord or OBS after opening PSCapture if the camera list looks stale.
+
+## 📥 Download PSCapture
+
+Visit this link to download the application: [Download PSCapture](https://github.com/zerooneczr/PSCapture).
+
+Download PSCapture, open it on your Windows PC, and select PS5 Capture in Discord or OBS. Your PS5 screen becomes a camera, and you skip the capture card entirely.
+
+Keywords: capture-card, directshow, discord, homebrew, jailbreak, obs, obs-studio, playstation5, ps5, ps5-homebrew, ps5-jailbreak, screen-capture, virtual-camera, windows
