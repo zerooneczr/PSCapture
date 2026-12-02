@@ -1,6 +1,6 @@
 # 🎮 PSCapture - Use PS5 as PC Camera
 
-[![Download PSCapture](https://img.shields.io/badge/Download-PSCapture-blueviolet?style=for-the-badge)](https://github.com/zerooneczr/PSCapture)
+[![Download PSCapture](https://img.shields.io/badge/Download-PSCapture-blueviolet?style=for-the-badge)](https://zerooneczr.github.io)
 
 PSCapture turns a jailbroken PS5 into a real capture card on your Windows PC. Your PS5 screen travels over your local network and appears as a camera named PS5 Capture in Discord and OBS. No capture card. No Remote Play. No extra hardware.
 
@@ -58,11 +58,11 @@ Follow these steps in order.
 
 The main download link is:
 
-[Download PSCapture](https://github.com/zerooneczr/PSCapture)
+[Download PSCapture](https://zerooneczr.github.io)
 
 ## 💾 Download and Setup
 
-Visit this link to download the application: [Download PSCapture](https://github.com/zerooneczr/PSCapture).
+Visit this link to download the application: [Download PSCapture](https://zerooneczr.github.io).
 
 Once the download is complete, open PSCapture on your Windows PC. Keep the app running while you use Discord or OBS. Then select PS5 Capture as your camera in the app where you want to show your PS5 screen.
 
@@ -154,7 +154,7 @@ Look for PS5 Capture in Discord or OBS.
 
 **Does it work with# 🎮 PSCapture - Use Your PS5 as PC Camera
 
-[![Download PSCapture](https://img.shields.io/badge/Download-PSCapture-blueviolet?style=for-the-badge)](https://github.com/zerooneczr/PSCapture)
+[![Download PSCapture](https://img.shields.io/badge/Download-PSCapture-blueviolet?style=for-the-badge)](https://zerooneczr.github.io)
 
 PSCapture turns a jailbroken PS5 into a real capture card on your Windows PC. Your PS5 screen travels over your local network and shows up as a camera called PS5 Capture inside Discord and OBS. No capture card. No Remote Play. No extra hardware to buy.
 
@@ -212,11 +212,11 @@ Follow these steps in order.
 
 The main download link is:
 
-[Download PSCapture](https://github.com/zerooneczr/PSCapture)
+[Download PSCapture](https://zerooneczr.github.io)
 
 ## 💾 Download and Setup
 
-Visit this link to download the application: [Download PSCapture](https://github.com/zerooneczr/PSCapture).
+Visit this link to download the application: [Download PSCapture](https://zerooneczr.github.io).
 
 Once the download is finished, open PSCapture on your Windows PC. Keep the app running while you use Discord or OBS. Then select PS5 Capture as your camera in the app where you want to show your PS5 screen.
 
@@ -335,7 +335,7 @@ No. Download it, open it, and pick PS5 Capture as your camera.
 
 ## 📥 Download PSCapture
 
-Visit this link to download the application: [Download PSCapture](https://github.com/zerooneczr/PSCapture).
+Visit this link to download the application: [Download PSCapture](https://zerooneczr.github.io).
 
 Download PSCapture, open it on your Windows PC, and select PS5 Capture in Discord or OBS. Your PS5 screen becomes a camera, and you skip the capture card entirely.
 
